@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Rendimento</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculador de Rendimento</h1>
+        <!--CDB -->
+        <h2>CDB</h2>
+        Taxa atual: 14,83% ao ano(1,16% ao mês)<br><br>
+        
+        <label for="valorInvestidoCDB">Valor Investido (R$):</label><br>
+        <input type="number" id="valorInvestidoCDB" placeholder="Ex: 10000" min="1" step="0.01" required><br><br>
+
+        <label for="diasCDB">Período (dias):</label><br>
+        <input type="number" id="diasCDB" placeholder="Ex: 180" min="1" required><br><br>
+        <button type="button" onclick="calcularCDB()">Calcular</button>
+        <div id="resultadoCDB" class="resultado"></div>
+        
+        <!--Poupança -->
+        <h2>Poupança</h2>
+        Taxa atual: 0,5% ao mês + TR<br><br>
+        <label for="valorInvestidoPoupanca">Valor Investido (R$):</label><br>
+        <input type="number" id="valorInvestidoPoupanca" placeholder="Ex: 10000" min="1" step="0.01" required><br><br> 
+
+        <label for="mesesPoupanca">Período (meses):</label><br>
+        <input type="number" id="mesesPoupanca" placeholder="Ex: 30" min="1" required><br><br>
+        <button type="button" onclick="calcularPoupanca()">Calcular</button>
+        <div id="resultadoPoupanca" class="resultado"></div>
+
+        <!--Tesouro Direto -->
+        <h2>Tesouro Direto</h2>
+        Taxa Selic atual: 14,5% ao ano(1,07% ao mês)<br><br>
+        <label for="valorInvestidoTesouro">Valor Investido (R$):</label><br>
+        <input type="number" id="valorInvestidoTesouro" placeholder="Ex: 10000" min="1" step="0.01" required><br><br>
+
+        <label for="mesesTesouro">Período (meses):</label><br>
+        <input type="number" id="mesesTesouro" placeholder="Ex: 30" min="1" required><br><br>
+        <button type="button" onclick="calcularTesouro()">Calcular</button>
+        <div id="resultadoTesouro" class="resultado"></div>
+
+        <!--LCI-->
+        <h2>LCI</h2>
+        Taxa atual: 11,5% ao ano(1,12% ao mês)<br><br>
+        <label for="valorInvestidoLCI">Valor Investido (R$):</label><br>
+        <input type="number" id="valorInvestidoLCI" placeholder="Ex: 10000" min="1" step="0.01" required><br><br>
+
+        <label for="mesesLCI">Período (meses):</label><br>
+        <input type="number" id="mesesLCI" placeholder="Ex: 30" min="1" required><br><br>
+        <button onclick="calcularLCI()">Calcular</button>
+        <div id="resultadoLCI" class="resultado"></div>
+    </div>
+
+    <script>
+        function formatReal(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function calcularCDB() {
+            var valor = parseFloat(document.getElementById('valorInvestidoCDB').value) || 0;
+            var dias = parseInt(document.getElementById('diasCDB').value) || 0;
+            var taxaAnual = 0.1483;
+            var taxaDiaria = Math.pow(1 + taxaAnual, 1 / 252) - 1;
+            var valorFinal = valor * Math.pow(1 + taxaDiaria, dias);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoCDB').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+
+        function calcularPoupanca() {
+            var valor = parseFloat(document.getElementById('valorInvestidoPoupanca').value) || 0;
+            var meses = parseInt(document.getElementById('mesesPoupanca').value) || 0;
+            var taxaMensal = 0.005;
+            var valorFinal = valor * Math.pow(1 + taxaMensal, meses);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoPoupanca').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+
+        function calcularTesouro() {
+            var valor = parseFloat(document.getElementById('valorInvestidoTesouro').value) || 0;
+            var meses = parseInt(document.getElementById('mesesTesouro').value) || 0;
+            var taxaMensal = Math.pow(1 + 0.145, 1 / 12) - 1;
+            var valorFinal = valor * Math.pow(1 + taxaMensal, meses);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoTesouro').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+
+        function calcularLCI() {
+            var valor = parseFloat(document.getElementById('valorInvestidoLCI').value) || 0;
+            var meses = parseInt(document.getElementById('mesesLCI').value) || 0;
+            var taxaMensal = Math.pow(1 + 0.115, 1 / 12) - 1;
+            var valorFinal = valor * Math.pow(1 + taxaMensal, meses);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoLCI').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+    </script>
+
+    <script>
+        function formatReal(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function calcularCDB() {
+            var valor = parseFloat(document.getElementById('valorInvestidoCDB').value) || 0;
+            var dias = parseInt(document.getElementById('diasCDB').value) || 0;
+            var taxaAnual = 0.1483;
+            var taxaDiaria = Math.pow(1 + taxaAnual, 1 / 252) - 1;
+            var valorFinal = valor * Math.pow(1 + taxaDiaria, dias);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoCDB').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+
+        function calcularPoupanca() {
+            var valor = parseFloat(document.getElementById('valorInvestidoPoupanca').value) || 0;
+            var meses = parseInt(document.getElementById('mesesPoupanca').value) || 0;
+            var taxaMensal = 0.005;
+            var valorFinal = valor * Math.pow(1 + taxaMensal, meses);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoPoupanca').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+
+        function calcularTesouro() {
+            var valor = parseFloat(document.getElementById('valorInvestidoTesouro').value) || 0;
+            var meses = parseInt(document.getElementById('mesesTesouro').value) || 0;
+            var taxaMensal = Math.pow(1 + 0.145, 1 / 12) - 1;
+            var valorFinal = valor * Math.pow(1 + taxaMensal, meses);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoTesouro').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+
+        function calcularLCI() {
+            var valor = parseFloat(document.getElementById('valorInvestidoLCI').value) || 0;
+            var meses = parseInt(document.getElementById('mesesLCI').value) || 0;
+            var taxaMensal = Math.pow(1 + 0.115, 1 / 12) - 1;
+            var valorFinal = valor * Math.pow(1 + taxaMensal, meses);
+            var rendimento = valorFinal - valor;
+            document.getElementById('resultadoLCI').textContent =
+                'Valor final: ' + formatReal(valorFinal) + ' | Rendimento: ' + formatReal(rendimento);
+        }
+    </script>
+</body>
+</html>
